@@ -1,0 +1,897 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منصة دعم طلاب الفيصلية | 2049</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎓</text></svg>">
+    <style>
+        :root {
+            --primary: #00f3ff;
+            --secondary: #b967ff;
+            --dark: #0a0a16;
+            --darker: #050510;
+            --text: #e0e0ff;
+            --success: #00ff88;
+            --warning: #ffaa00;
+            --error: #ff5555;
+            --student-msg: #00ff88;
+            --supervisor-msg: #00a2ff;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, var(--darker), var(--dark));
+            color: var(--text);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        /* صفحة تسجيل الدخول */
+        #login-page {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .login-card {
+            background: rgba(10, 10, 22, 0.8);
+            border-radius: 20px;
+            padding: 40px;
+            width: 100%;
+            max-width: 500px;
+            border: 1px solid rgba(0, 243, 255, 0.2);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 0 40px rgba(0, 0, 0, 0.5);
+            text-align: center;
+        }
+        
+        .logo {
+            font-size: 2.5rem;
+            font-weight: 800;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 10px;
+            text-shadow: 0 0 15px rgba(0, 243, 255, 0.3);
+        }
+        
+        .tagline {
+            font-size: 1.2rem;
+            opacity: 0.8;
+            margin-bottom: 30px;
+        }
+        
+        .login-form {
+            margin-top: 30px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+            text-align: right;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--primary);
+        }
+        
+        input, select, textarea {
+            width: 100%;
+            padding: 12px 15px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(0, 243, 255, 0.3);
+            border-radius: 8px;
+            color: var(--text);
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+        
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 10px rgba(0, 243, 255, 0.3);
+        }
+        
+        .btn {
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            color: var(--dark);
+            border: none;
+            padding: 12px 25px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: inline-block;
+            margin-top: 10px;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 243, 255, 0.4);
+        }
+        
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+        
+        .error-message {
+            background: rgba(255, 85, 85, 0.1);
+            border: 1px solid rgba(255, 85, 85, 0.5);
+            color: var(--error);
+            padding: 12px;
+            border-radius: 8px;
+            margin: 15px 0;
+            text-align: center;
+            display: none;
+        }
+        
+        /* المنصة الرئيسية */
+        #main-platform {
+            display: none;
+        }
+        
+        header {
+            text-align: center;
+            padding: 30px 0;
+            position: relative;
+        }
+        
+        .user-info {
+            position: absolute;
+            left: 0;
+            top: 30px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+        
+        .user-role {
+            background: rgba(185, 103, 255, 0.2);
+            color: var(--secondary);
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+        }
+        
+        .logout-btn {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: var(--text);
+            padding: 8px 15px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .logout-btn:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+        
+        .role-selector {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin: 30px 0;
+        }
+        
+        .role-btn {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(0, 243, 255, 0.3);
+            color: var(--text);
+            padding: 12px 25px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+            backdrop-filter: blur(10px);
+        }
+        
+        .role-btn:hover {
+            background: rgba(0, 243, 255, 0.1);
+            box-shadow: 0 0 15px rgba(0, 243, 255, 0.2);
+            transform: translateY(-2px);
+        }
+        
+        .role-btn.active {
+            background: rgba(0, 243, 255, 0.15);
+            border-color: var(--primary);
+            box-shadow: 0 0 20px rgba(0, 243, 255, 0.3);
+        }
+        
+        .interface {
+            display: none;
+            background: rgba(10, 10, 22, 0.7);
+            border-radius: 15px;
+            padding: 30px;
+            margin-top: 20px;
+            border: 1px solid rgba(0, 243, 255, 0.2);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 0 30px rgba(0, 0, 0, 0.5);
+        }
+        
+        .interface.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .problems-list {
+            margin-top: 30px;
+        }
+        
+        .problem-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(0, 243, 255, 0.2);
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 15px;
+            transition: all 0.3s ease;
+            position: relative;
+            cursor: pointer;
+        }
+        
+        .problem-card:hover {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: rgba(0, 243, 255, 0.4);
+            transform: translateY(-3px);
+        }
+        
+        .problem-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        
+        .problem-type {
+            background: rgba(185, 103, 255, 0.2);
+            color: var(--secondary);
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+        }
+        
+        .problem-date {
+            color: rgba(224, 224, 255, 0.6);
+            font-size: 0.9rem;
+        }
+        
+        .problem-description {
+            line-height: 1.6;
+        }
+        
+        .actions {
+            display: flex;
+            justify-content: flex-end;
+            margin-top: 15px;
+            gap: 10px;
+        }
+        
+        .btn-resolve {
+            background: rgba(0, 243, 255, 0.1);
+            color: var(--primary);
+            border: 1px solid var(--primary);
+            padding: 8px 15px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-resolve:hover {
+            background: rgba(0, 243, 255, 0.2);
+            box-shadow: 0 0 10px rgba(0, 243, 255, 0.3);
+        }
+        
+        .success-message {
+            background: rgba(0, 255, 136, 0.1);
+            border: 1px solid rgba(0, 255, 136, 0.5);
+            color: var(--success);
+            padding: 15px;
+            border-radius: 8px;
+            margin: 20px 0;
+            text-align: center;
+            display: none;
+        }
+        
+        .glow {
+            position: fixed;
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(0, 243, 255, 0.2) 0%, rgba(185, 103, 255, 0.1) 50%, transparent 70%);
+            filter: blur(40px);
+            z-index: -1;
+            animation: float 15s infinite ease-in-out;
+        }
+        
+        .glow-1 {
+            top: 10%;
+            left: 10%;
+        }
+        
+        .glow-2 {
+            bottom: 10%;
+            right: 10%;
+            animation-delay: -5s;
+        }
+        
+        .glow-3 {
+            top: 50%;
+            right: 20%;
+            animation-delay: -10s;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            25% { transform: translate(20px, 30px) scale(1.1); }
+            50% { transform: translate(-15px, 20px) scale(0.9); }
+            75% { transform: translate(10px, -15px) scale(1.05); }
+        }
+        
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255,255,255,.3);
+            border-radius: 50%;
+            border-top-color: var(--primary);
+            animation: spin 1s ease-in-out infinite;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+        
+        .stat-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            border: 1px solid rgba(0, 243, 255, 0.2);
+        }
+        
+        .stat-value {
+            font-size: 2rem;
+            font-weight: bold;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        .stat-label {
+            font-size: 0.9rem;
+            opacity: 0.8;
+            margin-top: 5px;
+        }
+        
+        @media (max-width: 768px) {
+            .role-selector {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .role-btn {
+                width: 100%;
+                max-width: 300px;
+            }
+            
+            .problem-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+            
+            .user-info {
+                position: static;
+                justify-content: center;
+                margin-bottom: 15px;
+            }
+            
+            .stats-container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="glow glow-1"></div>
+    <div class="glow glow-2"></div>
+    <div class="glow glow-3"></div>
+    
+    <!-- صفحة تسجيل الدخول -->
+    <section id="login-page">
+        <div class="login-card">
+            <h1 class="logo">منصة دعم طلاب الفيصلية</h1>
+            <p class="tagline">أشراف المعلم / أ. حسين عبدالتواب</p>
+            
+            <div class="login-form">
+                <div class="form-group">
+                    <label for="username">الهوية</label>
+                    <input type="text" id="username" placeholder="الهوية">
+                </div>
+                
+                <div class="form-group">
+                    <label for="password">كلمة المرور</label>
+                    <input type="password" id="password" placeholder="أدخل كلمة المرور">
+                </div>
+                
+                <div id="error-message" class="error-message">
+                    اسم المستخدم أو كلمة المرور غير صحيحة!
+                </div>
+                
+                <button id="login-btn" class="btn">تسجيل الدخول</button>
+            </div>
+        </div>
+    </section>
+    
+    <!-- المنصة الرئيسية -->
+    <section id="main-platform">
+        <div class="container">
+            <header>
+                <div class="user-info">
+                    <div class="user-avatar" id="user-avatar">?</div>
+                    <div>
+                        <div id="user-name">مستخدم</div>
+                        <div class="user-role" id="user-role">صلاحية</div>
+                    </div>
+                    <button class="logout-btn" id="logout-btn">تسجيل الخروج</button>
+                </div>
+                
+                <h1 class="logo">منصة دعم طلاب الفيصلية</h1>
+                <p class="tagline">اعدد  لجنة  فريق الاذاعه و الاعلام 
+- عبدالاله السهيمي 
+- محمد حسن</p>
+                
+                <!-- سيتم إظهار هذا الجزء فقط للمشرفين -->
+                <div class="role-selector" id="role-selector" style="display: none;">
+                    <button class="role-btn active" data-role="student">👨‍🎓 واجهة الطالب</button>
+                    <button class="role-btn" data-role="supervisor">👑 واجهة المشرف</button>
+                </div>
+            </header>
+            
+            <!-- واجهة الطالب -->
+            <section id="student-interface" class="interface active">
+                <h2>الإبلاغ عن مشكلة</h2>
+                <p style="margin-bottom: 20px; opacity: 0.8;">أبلغ عن أي مشكلة تواجهك في المدرسة وسنقوم بحلها في أقرب وقت</p>
+                
+                <form id="problem-form">
+                    <div class="form-group">
+                        <label for="problem-type">نوع المشكلة</label>
+                        <select id="problem-type" required>
+                            <option value="">اختر نوع المشكلة</option>
+                            <option value="academic">مشكلة أكاديمية</option>
+                            <option value="technical">مشكلة تقنية (أجهزة)</option>
+                            <option value="behavioral">سوء معاملة</option>
+                            <option value="facility">مشكلة في المرافق</option>
+                            <option value="other">مشكلة أخرى</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="problem-description">وصف المشكلة</label>
+                        <textarea id="problem-description" rows="5" placeholder="اشرح مشكلتك بالتفصيل..." required></textarea>
+                    </div>
+                    
+                    <button type="submit" class="btn" id="submit-problem-btn">إرسال المشكلة</button>
+                </form>
+                
+                <div id="success-message" class="success-message">
+                    ✅ تم إرسال مشكلتك بنجاح! سنقوم بمتابعتها قريبًا.
+                </div>
+                
+                <div class="problems-list" id="student-problems-list">
+                    <h3>مشاكلي السابقة</h3>
+                    <!-- سيتم ملء هذه المنطقة بمشاكل الطالب عبر JavaScript -->
+                </div>
+            </section>
+            
+            <!-- واجهة المشرف -->
+            <section id="supervisor-interface" class="interface">
+                <h2>لوحة تحكم المشرف</h2>
+                <p style="margin-bottom: 20px; opacity: 0.8;">عرض المشكلات المبلغ عنها وإدارتها</p>
+                
+                <!-- إحصائيات -->
+                <div class="stats-container" id="stats-container">
+                    <div class="stat-card">
+                        <div class="stat-value" id="total-problems">0</div>
+                        <div class="stat-label">إجمالي المشكلات</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="pending-problems">0</div>
+                        <div class="stat-label">مشكلات قيد المعالجة</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="resolved-problems">0</div>
+                        <div class="stat-label">مشكلات تم حلها</div>
+                    </div>
+                </div>
+                
+                <div class="problems-list" id="problems-container">
+                    <h3>المشكلات المعلقة</h3>
+                    <!-- سيتم ملء هذه المنطقة بالمشكلات المعلقة عبر JavaScript -->
+                </div>
+            </section>
+        </div>
+    </section>
+
+    <script>
+        // نظام API
+        const API_BASE = '/api';
+
+        // عناصر DOM
+        const loginPage = document.getElementById('login-page');
+        const mainPlatform = document.getElementById('main-platform');
+        const usernameInput = document.getElementById('username');
+        const passwordInput = document.getElementById('password');
+        const loginBtn = document.getElementById('login-btn');
+        const errorMessage = document.getElementById('error-message');
+        const logoutBtn = document.getElementById('logout-btn');
+        const userAvatar = document.getElementById('user-avatar');
+        const userName = document.getElementById('user-name');
+        const userRole = document.getElementById('user-role');
+        const roleSelector = document.getElementById('role-selector');
+        const studentInterface = document.getElementById('student-interface');
+        const supervisorInterface = document.getElementById('supervisor-interface');
+        const problemForm = document.getElementById('problem-form');
+        const successMessage = document.getElementById('success-message');
+        const studentProblemsList = document.getElementById('student-problems-list');
+        const problemsContainer = document.getElementById('problems-container');
+        const statsContainer = document.getElementById('stats-container');
+
+        let currentUser = null;
+        let problems = [];
+
+        // تسجيل الدخول
+        loginBtn.addEventListener('click', async function() {
+            const username = usernameInput.value.trim();
+            const password = passwordInput.value;
+            
+            if (!username || !password) {
+                showError('الرجاء إدخال الهوية وكلمة المرور');
+                return;
+            }
+            
+            try {
+                loginBtn.disabled = true;
+                loginBtn.innerHTML = '<span class="loading"></span> جاري التسجيل...';
+                
+                const response = await fetch(`${API_BASE}/login`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ username, password })
+                });
+                
+                const result = await response.json();
+                
+                if (result.success) {
+                    currentUser = result.user;
+                    showMainPlatform();
+                    errorMessage.style.display = 'none';
+                } else {
+                    showError(result.message);
+                }
+            } catch (error) {
+                showError('خطأ في الاتصال بالخادم');
+                console.error('Login error:', error);
+            } finally {
+                loginBtn.disabled = false;
+                loginBtn.textContent = 'تسجيل الدخول';
+            }
+        });
+
+        // تسجيل الخروج
+        logoutBtn.addEventListener('click', function() {
+            currentUser = null;
+            loginPage.style.display = 'flex';
+            mainPlatform.style.display = 'none';
+            usernameInput.value = '';
+            passwordInput.value = '';
+        });
+
+        // إرسال مشكلة جديدة
+        problemForm.addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const type = document.getElementById('problem-type').value;
+            const description = document.getElementById('problem-description').value.trim();
+            
+            if (!type || !description) {
+                alert('⚠️ الرجاء ملء جميع الحقول');
+                return;
+            }
+            
+            try {
+                const submitBtn = document.getElementById('submit-problem-btn');
+                submitBtn.disabled = true;
+                submitBtn.innerHTML = '<span class="loading"></span> جاري الإرسال...';
+                
+                const response = await fetch(`${API_BASE}/problems`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ 
+                        type, 
+                        description, 
+                        student: currentUser.name 
+                    })
+                });
+                
+                const result = await response.json();
+                
+                if (result.success) {
+                    successMessage.style.display = 'block';
+                    problemForm.reset();
+                    loadStudentProblems();
+                    
+                    setTimeout(() => {
+                        successMessage.style.display = 'none';
+                    }, 5000);
+                } else {
+                    alert('❌ فشل في إرسال المشكلة');
+                }
+            } catch (error) {
+                alert('❌ خطأ في الاتصال بالخادم');
+                console.error('Problem submission error:', error);
+            } finally {
+                const submitBtn = document.getElementById('submit-problem-btn');
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'إرسال المشكلة';
+            }
+        });
+
+        // عرض المنصة الرئيسية
+        function showMainPlatform() {
+            loginPage.style.display = 'none';
+            mainPlatform.style.display = 'block';
+            
+            userAvatar.textContent = currentUser.name.charAt(0);
+            userName.textContent = currentUser.name;
+            userRole.textContent = currentUser.role === 'student' ? 'طالب' : 'مشرف';
+            
+            if (currentUser.role === 'supervisor') {
+                roleSelector.style.display = 'flex';
+                studentInterface.style.display = 'none';
+                supervisorInterface.style.display = 'block';
+                loadProblems();
+                loadStats();
+            } else {
+                roleSelector.style.display = 'none';
+                studentInterface.style.display = 'block';
+                supervisorInterface.style.display = 'none';
+                loadStudentProblems();
+            }
+        }
+
+        // جلب مشاكل الطالب
+        async function loadStudentProblems() {
+            try {
+                const response = await fetch(`${API_BASE}/problems`);
+                const result = await response.json();
+                
+                if (result.success) {
+                    const studentProblems = result.problems.filter(p => p.student === currentUser.name);
+                    renderStudentProblems(studentProblems);
+                }
+            } catch (error) {
+                console.error('Error loading student problems:', error);
+            }
+        }
+
+        // جلب جميع المشاكل (للمشرف)
+        async function loadProblems() {
+            try {
+                const response = await fetch(`${API_BASE}/problems`);
+                const result = await response.json();
+                
+                if (result.success) {
+                    problems = result.problems;
+                    renderProblems(problems);
+                    loadStats();
+                }
+            } catch (error) {
+                console.error('Error loading problems:', error);
+            }
+        }
+
+        // عرض الإحصائيات
+        function loadStats() {
+            const total = problems.length;
+            const pending = problems.filter(p => p.status === 'pending').length;
+            const resolved = problems.filter(p => p.status === 'resolved').length;
+            
+            document.getElementById('total-problems').textContent = total;
+            document.getElementById('pending-problems').textContent = pending;
+            document.getElementById('resolved-problems').textContent = resolved;
+        }
+
+        // عرض مشاكل الطالب
+        function renderStudentProblems(problems) {
+            studentProblemsList.innerHTML = '<h3>مشاكلي السابقة</h3>';
+            
+            if (problems.length === 0) {
+                studentProblemsList.innerHTML += '<p style="text-align: center; opacity: 0.7; padding: 20px;">لم تقم بإرسال أي مشاكل حتى الآن.</p>';
+                return;
+            }
+            
+            problems.forEach(problem => {
+                const problemCard = document.createElement('div');
+                problemCard.className = 'problem-card';
+                
+                const typeText = getTypeText(problem.type);
+                const statusText = problem.status === 'pending' ? 'قيد المعالجة' : 'تم الحل';
+                const statusColor = problem.status === 'pending' ? 'var(--warning)' : 'var(--success)';
+                
+                problemCard.innerHTML = `
+                    <div class="problem-header">
+                        <span class="problem-type">${typeText}</span>
+                        <span class="problem-date">${problem.date}</span>
+                    </div>
+                    <div class="problem-description">
+                        ${problem.description}
+                    </div>
+                    <div class="problem-status" style="margin-top: 10px; color: ${statusColor}; font-weight: bold;">
+                        الحالة: ${statusText}
+                    </div>
+                `;
+                
+                studentProblemsList.appendChild(problemCard);
+            });
+        }
+
+        // عرض المشاكل للمشرف
+        function renderProblems(problems) {
+            problemsContainer.innerHTML = '<h3>المشكلات المعلقة</h3>';
+            
+            const pendingProblems = problems.filter(p => p.status === 'pending');
+            
+            if (pendingProblems.length === 0) {
+                problemsContainer.innerHTML += '<p style="text-align: center; opacity: 0.7; padding: 20px;">لا توجد مشكلات معلقة حتى الآن.</p>';
+                return;
+            }
+            
+            pendingProblems.forEach(problem => {
+                const problemCard = document.createElement('div');
+                problemCard.className = 'problem-card';
+                
+                const typeText = getTypeText(problem.type);
+                
+                problemCard.innerHTML = `
+                    <div class="problem-header">
+                        <span class="problem-type">${typeText}</span>
+                        <span class="problem-date">${problem.date}</span>
+                    </div>
+                    <div class="problem-description">
+                        <strong>الطالب:</strong> ${problem.student}<br>
+                        ${problem.description}
+                    </div>
+                    <div class="actions">
+                        <button class="btn-resolve" data-id="${problem.id}">تم الحل ✅</button>
+                    </div>
+                `;
+                
+                problemsContainer.appendChild(problemCard);
+            });
+            
+            // إضافة مستمعي الأحداث لأزرار الحل
+            problemsContainer.querySelectorAll('.btn-resolve').forEach(button => {
+                button.addEventListener('click', async function() {
+                    const problemId = this.getAttribute('data-id');
+                    
+                    if (confirm('⚠️ هل أنت متأكد من حل هذه المشكلة؟')) {
+                        try {
+                            const response = await fetch(`${API_BASE}/problems/${problemId}/resolve`, {
+                                method: 'PUT'
+                            });
+                            
+                            const result = await response.json();
+                            
+                            if (result.success) {
+                                alert('✅ تم حل المشكلة بنجاح!');
+                                loadProblems();
+                            }
+                        } catch (error) {
+                            alert('❌ خطأ في حل المشكلة');
+                            console.error('Resolve error:', error);
+                        }
+                    }
+                });
+            });
+        }
+
+        // تحويل نوع المشكلة إلى نص مقروء
+        function getTypeText(type) {
+            const types = {
+                'academic': 'مشكلة أكاديمية',
+                'technical': 'مشكلة تقنية',
+                'behavioral': 'سوء معاملة',
+                'facility': 'مشكلة في المرافق',
+                'other': 'مشكلة أخرى'
+            };
+            
+            return types[type] || type;
+        }
+
+        // عرض رسالة خطأ
+        function showError(message) {
+            errorMessage.textContent = message;
+            errorMessage.style.display = 'block';
+        }
+
+        // السماح بتسجيل الدخول بالضغط على Enter
+        passwordInput.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                loginBtn.click();
+            }
+        });
+
+        // تبديل الواجهات بين الطالب والمشرف
+        document.querySelectorAll('.role-btn').forEach(button => {
+            button.addEventListener('click', function() {
+                const role = this.getAttribute('data-role');
+                
+                document.querySelectorAll('.role-btn').forEach(btn => btn.classList.remove('active'));
+                this.classList.add('active');
+                
+                if (role === 'student') {
+                    studentInterface.style.display = 'block';
+                    supervisorInterface.style.display = 'none';
+                    loadStudentProblems();
+                } else {
+                    studentInterface.style.display = 'none';
+                    supervisorInterface.style.display = 'block';
+                    loadProblems();
+                    loadStats();
+                }
+            });
+        });
+    </script>
+</body>
+</html>
